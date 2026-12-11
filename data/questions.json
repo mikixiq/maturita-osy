@@ -191,7 +191,74 @@
       "zdroj": "OSY 04 - Architektura OS.pdf, str. 5"
      }
     ]
-   }
+   },
+   "prehled": [
+    {
+     "prezentace": "OSY 01",
+     "soubor": "OSY 01 - Operační systémy.pdf",
+     "body": [
+      "OS – komunikace mezi uživatelem a HW, spouští a spravuje aplikace",
+      "účel OS – správa HW, prostředí pro aplikace, správa souborů",
+      "freeware – zdarma (Linux)",
+      "open source – volně dostupný zdrojový kód (Ubuntu)",
+      "demo – omezená zkušební verze",
+      "komerční OS – placený (Windows, macOS)",
+      "OEM – předinstalovaný výrobcem počítače",
+      "licence – určuje použití, porušení = pokuty a sankce",
+      "jednouživatelský jednoúlohový – MS-DOS",
+      "jednouživatelský víceúlohový – Windows, macOS",
+      "víceuživatelský – UNIX",
+      "preemptivní multitasking – přepínání řídí OS",
+      "kooperativní multitasking – úlohy si předávají řízení samy",
+      "rozhraní – příkazová řádka, GUI, dotykové"
+     ]
+    },
+    {
+     "prezentace": "OSY 02",
+     "soubor": "OSY 02 - OS a hardware.pdf",
+     "body": [
+      "BIOS – inicializace HW, test POST, zavedení OS",
+      "POST – Power-On Self Test, test HW při startu",
+      "ROM – první vrstva BIOSu, CMOS – jeho konfigurace",
+      "paměti – registry → cache → RAM → disk, plus virtuální paměť",
+      "přerušení – zařízení dává o sobě vědět procesoru",
+      "DMA – zařízení přistupuje do paměti bez zatížení CPU"
+     ]
+    },
+    {
+     "prezentace": "OSY 03",
+     "soubor": "OSY 03 - Funkce OS.pdf",
+     "body": [
+      "procesy – správa a plánování, kdo dostane CPU",
+      "paměť – virtuální paměť, stránkování",
+      "soubory – souborové systémy NTFS, FAT32, ext4",
+      "vstup a výstup – přerušení a ovladače",
+      "bezpečnost – oprávnění, ověření identity uživatele",
+      "pokročilé funkce – správa sítě, uživatelů a práv"
+     ]
+    },
+    {
+     "prezentace": "OSY 04",
+     "soubor": "OSY 04 - Architektura OS.pdf",
+     "body": [
+      "vrstvy OS – HW → paměť a procesy → systémové služby → UI a aplikace",
+      "jádro (kernel) – řídí procesy, paměť, zařízení a soubory",
+      "IPC – meziprocesová komunikace",
+      "monolitické jádro – jeden celek, rychlé, hůř se udržuje (Linux s moduly)",
+      "mikrojádro – jen základ, služby jako procesy, bezpečnější, pomalejší (Windows NT)"
+     ]
+    },
+    {
+     "prezentace": "OSY 05",
+     "soubor": "OSY 05 - Struktura OS.pdf",
+     "body": [
+      "MS-DOS – IO.sys (periferie), MSDOS.sys (jádro), COMMAND.com (textové rozhraní)",
+      "CONFIG.sys – konfigurace HW, AUTOEXEC.bat – programy po startu",
+      "Windows 3.1 – grafická nadstavba DOS: Krnl386.exe (paměť), Gdi.exe (grafika), User.exe (okna)",
+      "Windows 95 – registr místo inicializačních souborů"
+     ]
+    }
+   ]
   },
   {
    "cislo": 2,
@@ -327,7 +394,53 @@
       "zdroj": "OSY 09 - Zpracování instrukcí.pdf, str. 1"
      }
     ]
-   }
+   },
+   "prehled": [
+    {
+     "prezentace": "OSY 07",
+     "soubor": "OSY 07 - CPU a procesy.pdf",
+     "body": [
+      "CPU – ústřední jednotka, komunikuje přes systémovou sběrnici",
+      "ALU – výpočty a logické operace",
+      "řadič – řídí procesor a koordinuje jeho části",
+      "registry – rychlé úložiště při zpracování instrukcí",
+      "akumulátor – operandy a výsledky",
+      "IP – adresa další instrukce, IR – právě vykonávaná instrukce",
+      "SP – vrchol zásobníku (LIFO)",
+      "FLAGS – příznaky ZF (nula), CF (přenos), SF (znaménko), OF (přetečení), IOPL",
+      "uživatelský režim – aplikace, omezený přístup",
+      "privilegovaný režim (jádra) – OS, plný přístup k HW, přechod přes IOPL",
+      "krok bez přerušení – načtení do IR → dekódování → vykonání → IP na další instrukci",
+      "krok s přerušením – stav na zásobník → vektor přerušení → obsluha → obnovení stavu",
+      "synchronní přerušení – během programu (dělení nulou)",
+      "asynchronní přerušení – externí zařízení (klávesnice, časovač)",
+      "zdroje přerušení – vnitřní, vnější, programové",
+      "více přerušení – sekvenčně, vnořeně podle priority, odloženě"
+     ]
+    },
+    {
+     "prezentace": "OSY 08",
+     "soubor": "OSY 08 - Správa procesů v procesoru.pdf",
+     "body": [
+      "proces – běžící program (kód, data, zásobník, registry, paměť)",
+      "PCB – záznam o procesu: ID, stav, adresa instrukce, registry, paměť, soubory",
+      "stavy procesu – nový → připravený → běžící → čekající → ukončený",
+      "plánování – kdo dostane CPU a na jak dlouho; férovost, efektivita, odezva",
+      "časové kvantum – krátké = rychlá odezva, ale vyšší režie",
+      "vlákno – vlastní zásobník a registry, sdílí paměť a soubory procesu"
+     ]
+    },
+    {
+     "prezentace": "OSY 09",
+     "soubor": "OSY 09 - Zpracování instrukcí.pdf",
+     "body": [
+      "instrukce – operační kód + adresy operandů",
+      "Y = A*B + (C−D)*E/F – tříadresné 14, dvouadresné 15, jednoadresné 18 přístupů do paměti",
+      "více adres – víc paměti na adresu, ale méně přístupů",
+      "vědecko-technické úlohy – jednoadresné, zpracování dat – dvouadresné"
+     ]
+    }
+   ]
   },
   {
    "cislo": 3,
@@ -457,7 +570,56 @@
       "zdroj": "OSY 14 - Systémová volání.pdf, str. 1"
      }
     ]
-   }
+   },
+   "prehled": [
+    {
+     "prezentace": "OSY 10",
+     "soubor": "OSY 10 - Správa procesů.pdf",
+     "body": [
+      "proces – program v běhu řízený OS",
+      "vznik procesu – pokyn uživatele, plánovaná úloha, vnější událost",
+      "systémová volání – fork + exec (Unix), CreateProcess (Windows)",
+      "fáze vytvoření – požadavek → inicializace → prostředky → načtení kódu → prostředí",
+      "přepnutí kontextu – stav do PCB → plánovač vybere → načtení stavu → časovač",
+      "ukončení – normálně, chybou, přerušením; OS uvolní paměť a soubory",
+      "návratový kód – čte ho jiný proces, PID se uvolní"
+     ]
+    },
+    {
+     "prezentace": "OSY 11",
+     "soubor": "OSY 11 - Správa procesů.pdf",
+     "body": [
+      "PCB – v jádře, v chráněné paměti: ID, registry, adresní prostor, priorita",
+      "fronta procesů – seřazená podle priority",
+      "tabulka procesů – Správce úloh, tasklist, Get-Process"
+     ]
+    },
+    {
+     "prezentace": "OSY 12",
+     "soubor": "OSY 12 - Plánování, synchronizace a multitasking.pdf",
+     "body": [
+      "plánování – krátkodobé (ms), střednědobé, dlouhodobé",
+      "Round Robin – každý proces dostane časové kvantum, spravedlivé",
+      "plánování podle priority – riziko hladovění procesů s nízkou prioritou",
+      "kritická sekce – práce se sdílenými daty",
+      "vzájemné vylučování – ke sdíleným datům jen jeden proces",
+      "semafor – Wait (P) při nule blokuje, Signal (V) hodnotu zvýší",
+      "zámek – do kritické sekce jen jeden proces nebo vlákno",
+      "deadlock – procesy na sebe navzájem čekají, nikdo nepokračuje",
+      "podmínky deadlocku – vzájemné čekání, neklesatelnost, nepřerušitelnost, cirkulární čekání",
+      "multitasking – více úloh téměř současně; Windows 10 preemptivně"
+     ]
+    },
+    {
+     "prezentace": "OSY 14",
+     "soubor": "OSY 14 - Systémová volání.pdf",
+     "body": [
+      "systémové volání – rozhraní mezi uživatelským prostorem a jádrem",
+      "použití – procesy, paměť, soubory, vstup a výstup",
+      "parametry – přes registry nebo zásobník"
+     ]
+    }
+   ]
   },
   {
    "cislo": 4,
@@ -473,7 +635,186 @@
     "Fyzická a virtuální paměť, stránkování, swapování (OSY 17)",
     "Výhody a omezení virtuální paměti, pagefile a swap (OSY 17, OSY 29)"
    ],
-   "poznamka": "Část „napájení počítačů“ (zdroje) není v prezentacích; OSY 01 (konfigurace) řeší jen plány napájení ve Windows."
+   "poznamka": "Část „napájení počítačů“ (zdroje) není v prezentacích; OSY 01 (konfigurace) řeší jen plány napájení ve Windows.",
+   "vyuka": {
+    "poradi_vykladu": [
+     "Co zahrnuje správa paměti a ochrana paměti",
+     "Hierarchie pamětí: cache, RAM a pevný disk",
+     "Princip lokality, cache hit a cache miss",
+     "Jak probíhá čtení z RAM",
+     "Fyzická a virtuální paměť",
+     "Swapování, pagefile a swap"
+    ],
+    "body": [
+     {
+      "id": "mo4-01",
+      "text": "Správa paměti zahrnuje šest oblastí.",
+      "vysvetleni": "Podle OSY 15 patří ke správě paměti hierarchie pamětí, správa fyzické a virtuální paměti, segmentace, stránkování a adresace, výměna stránek a správa paměťových bloků, správa paměťových segmentů a ochrana paměti se správou chyb. Adresování přiřazuje paměťovým buňkám jedinečné adresy, aby procesor mohl najít data a instrukce.",
+      "prezentace": "OSY 15",
+      "zdroj": "OSY 15 - Správa paměti.pdf, str. 1"
+     },
+     {
+      "id": "mo4-02",
+      "text": "OS chrání paměť a řeší chyby paměti.",
+      "vysvetleni": "Operační systém přiděluje a uvolňuje paměťové segmenty a hlídá, aby proces přistupoval jen do svých segmentů. Když zaznamená neoprávněný přístup nebo chybu paměti, provede opatření – například ukončí proces nebo obnoví stav systému.",
+      "prezentace": "OSY 15",
+      "zdroj": "OSY 15 - Správa paměti.pdf, str. 1"
+     },
+     {
+      "id": "mo4-03",
+      "text": "Hierarchie pamětí: cache, RAM a pevný disk.",
+      "vysvetleni": "Cache je malá, rychlá a drahá paměť přímo na procesoru: L1 je nejrychlejší s omezenou kapacitou, L2 má vyšší kapacitu a je o něco pomalejší, L3 je sdílená, má největší kapacitu a nižší rychlost. RAM je dočasné úložiště běžících programů (typy DDR, SDRAM, DDR4, DDR5). Pevný disk je dlouhodobé úložiště s pomalejším přístupem než cache a RAM.",
+      "prezentace": "OSY 16",
+      "zdroj": "OSY 16 - Hierarchie pamětí.pdf, str. 1"
+     },
+     {
+      "id": "mo4-04",
+      "text": "Princip lokality, cache hit a cache miss.",
+      "vysvetleni": "Programy pracují s omezeným množstvím dat. Prostorová lokalita znamená práci s daty v blízkosti posledně použitých, časová lokalita opakované použití stejných dat v krátkém čase. Cache hit znamená, že data už jsou v cache a přístup je rychlý; při cache miss se musí načíst z hlavní paměti, což trvá déle. Výkon zlepšuje prefetching (předvídání a načtení dat do cache) a cache line (načítání větších bloků najednou).",
+      "prezentace": "OSY 16",
+      "zdroj": "OSY 16 - Hierarchie pamětí.pdf, str. 2"
+     },
+     {
+      "id": "mo4-05",
+      "text": "Čtení z RAM řídí řadič paměti.",
+      "vysvetleni": "Procesor vygeneruje lineární adresu a předá ji řadiči paměti. Řadič ji převede na fyzickou adresu a zkontroluje její platnost, pak se aktivuje paměťová buňka a data se přečtou. Zkráceně: adresování, řadič paměti, aktivace buňky, čtení dat.",
+      "prezentace": "OSY 16",
+      "zdroj": "OSY 16 - Hierarchie pamětí.pdf, str. 3"
+     },
+     {
+      "id": "mo4-06",
+      "text": "Fyzická paměť se skládá z registrů, cache a RAM.",
+      "vysvetleni": "Fyzická paměť skutečně existuje jako hardware. Registry a cache jsou přímo na procesoru, registr je nejmenší a nejrychlejší, RAM slouží jako hlavní paměť pro běžící programy. Operační systém paměť programům přiděluje (alokace) a po skončení programu nebo na žádost OS ji uvolňuje (dealokace).",
+      "prezentace": "OSY 17",
+      "zdroj": "OSY 17 - Fyzická a virtuální paměť.pdf, str. 1"
+     },
+     {
+      "id": "mo4-07",
+      "text": "Virtuální paměť je abstrakce nad fyzickou pamětí.",
+      "vysvetleni": "Virtuální paměť poskytuje programům iluzi nekonečného paměťového prostoru – programy mohou mít k dispozici více paměti, než je fyzicky dostupné. Využívá stránkování a segmentaci: virtuální i fyzická paměť jsou rozděleny na stránky a jejich mapování je v tabulkách stránek. Přináší efektivitu, multitasking a běh velkých programů.",
+      "prezentace": "OSY 17",
+      "zdroj": "OSY 17 - Fyzická a virtuální paměť.pdf, str. 1–2"
+     },
+     {
+      "id": "mo4-08",
+      "text": "Swapování: pagefile ve Windows, swap v Linuxu.",
+      "vysvetleni": "Swapování přesouvá data mezi RAM a diskem, aby se uvolnilo místo v RAM; díky tomu může běžet více programů současně. Ve Windows k tomu slouží pagefile, v Linuxu swap a parametr swappiness určuje, jak ochotně jádro odkládá data do swapu. Výzvou je přetížení disku při častém swapování a složitost správy virtuální paměti.",
+      "prezentace": "OSY 17",
+      "zdroj": "OSY 17 - Fyzická a virtuální paměť.pdf, str. 2"
+     }
+    ],
+    "klicove_pojmy": [
+     {
+      "pojem": "Adresování",
+      "definice": "Přiřazování jedinečných číselných hodnot paměťovým buňkám, aby procesor mohl najít data a instrukce.",
+      "prezentace": "OSY 15",
+      "zdroj": "OSY 15 - Správa paměti.pdf, str. 1"
+     },
+     {
+      "pojem": "Cache",
+      "definice": "Malá, rychlá a drahá paměť přímo na procesoru pro často používaná data.",
+      "prezentace": "OSY 16",
+      "zdroj": "OSY 16 - Hierarchie pamětí.pdf, str. 1"
+     },
+     {
+      "pojem": "Cache hit",
+      "definice": "Data, která procesor potřebuje, už jsou v mezipaměti a přístup je rychlý.",
+      "prezentace": "OSY 16",
+      "zdroj": "OSY 16 - Hierarchie pamětí.pdf, str. 2"
+     },
+     {
+      "pojem": "Cache miss",
+      "definice": "Data v mezipaměti nejsou a musí se pomaleji načíst z hlavní paměti.",
+      "prezentace": "OSY 16",
+      "zdroj": "OSY 16 - Hierarchie pamětí.pdf, str. 2"
+     },
+     {
+      "pojem": "Prostorová lokalita",
+      "definice": "Systém často pracuje s daty umístěnými blízko posledně použitých dat.",
+      "prezentace": "OSY 16",
+      "zdroj": "OSY 16 - Hierarchie pamětí.pdf, str. 2"
+     },
+     {
+      "pojem": "Časová lokalita",
+      "definice": "Opakované používání stejných dat nebo instrukcí v krátkém čase.",
+      "prezentace": "OSY 16",
+      "zdroj": "OSY 16 - Hierarchie pamětí.pdf, str. 2"
+     },
+     {
+      "pojem": "Prefetching",
+      "definice": "Předvídání a načítání dat do mezipaměti, která budou pravděpodobně potřeba.",
+      "prezentace": "OSY 16",
+      "zdroj": "OSY 16 - Hierarchie pamětí.pdf, str. 2"
+     },
+     {
+      "pojem": "Virtuální paměť",
+      "definice": "Abstraktní vrstva nad fyzickou pamětí, která dává programům iluzi nekonečného prostoru.",
+      "prezentace": "OSY 17",
+      "zdroj": "OSY 17 - Fyzická a virtuální paměť.pdf, str. 1"
+     },
+     {
+      "pojem": "Swapování",
+      "definice": "Přesouvání dat mezi RAM a diskem kvůli uvolnění místa v RAM.",
+      "prezentace": "OSY 17",
+      "zdroj": "OSY 17 - Fyzická a virtuální paměť.pdf, str. 2"
+     },
+     {
+      "pojem": "Swappiness",
+      "definice": "Parametr Linuxu určující, jak ochotně jádro odkládá data z RAM na disk.",
+      "prezentace": "OSY 29",
+      "zdroj": "OSY 29 - Instalace a konfigurace OS.pdf, str. 2"
+     }
+    ],
+    "vyklad": "Správa paměti je jednou ze základních funkcí operačního systému. Zahrnuje hierarchii pamětí, správu fyzické a virtuální paměti, segmentaci a stránkování, výměnu stránek a ochranu paměti – OS hlídá, aby proces přistupoval jen do svých segmentů, a při neoprávněném přístupu ho může ukončit. Paměti tvoří hierarchii: nejrychlejší a nejmenší je cache přímo na procesoru (L1, L2 a sdílená L3), pak RAM jako dočasné úložiště běžících programů a nakonec pevný disk jako pomalé dlouhodobé úložiště. Cache funguje díky principu lokality – prostorové a časové; když data v cache jsou, jde o cache hit, jinak o cache miss a data se načítají z RAM. Čtení z RAM řídí řadič paměti, který převede lineární adresu od procesoru na fyzickou. Fyzickou paměť tvoří registry, cache a RAM, kterou OS přiděluje a uvolňuje. Virtuální paměť je abstrakce, která programům dává víc paměti, než fyzicky existuje; využívá stránkování s tabulkami stránek. Když RAM nestačí, OS swapuje data na disk – ve Windows do souboru pagefile, v Linuxu do swapu. Časté swapování ale přetěžuje disk a zpomaluje systém.",
+    "poznamka": "Část „napájení počítačů“ v prezentacích chybí, výuka ji nepokrývá. Výuka je sestavená z vysvětlení u otázek k této maturitní otázce a z jejich odkazů na prezentace."
+   },
+   "prehled": [
+    {
+     "prezentace": "OSY 15",
+     "soubor": "OSY 15 - Správa paměti.pdf",
+     "body": [
+      "oblasti správy paměti – hierarchie, fyzická a virtuální paměť, segmentace a stránkování, výměna stránek, segmenty, ochrana",
+      "adresování – přiřazení adres paměťovým buňkám",
+      "ochrana paměti – proces jen do svých segmentů, při chybě OS proces ukončí"
+     ]
+    },
+    {
+     "prezentace": "OSY 16",
+     "soubor": "OSY 16 - Hierarchie pamětí.pdf",
+     "body": [
+      "L1 – na procesoru, nejrychlejší, nejmenší",
+      "L2 – větší, o něco pomalejší",
+      "L3 – sdílená, největší, nejpomalejší cache",
+      "RAM – běžící programy (DDR, SDRAM, DDR4, DDR5)",
+      "pevný disk – dlouhodobé, pomalé úložiště",
+      "prostorová lokalita – data blízko posledně použitých",
+      "časová lokalita – stejná data opakovaně v krátkém čase",
+      "cache hit – data v cache, rychlé; cache miss – načtení z RAM",
+      "prefetching – předvídání dat, cache line – větší bloky najednou",
+      "čtení z RAM – CPU dá adresu → řadič převede a ověří → aktivace buňky → čtení"
+     ]
+    },
+    {
+     "prezentace": "OSY 17",
+     "soubor": "OSY 17 - Fyzická a virtuální paměť.pdf",
+     "body": [
+      "fyzická paměť – registry, cache, RAM",
+      "alokace – přidělení paměti, dealokace – uvolnění",
+      "virtuální paměť – abstrakce, víc paměti, než je fyzicky",
+      "stránky – mapování v tabulkách stránek",
+      "swapování – přesun RAM ↔ disk kvůli uvolnění RAM",
+      "nevýhody – přetížení disku, složitá správa"
+     ]
+    },
+    {
+     "prezentace": "OSY 29",
+     "soubor": "OSY 29 - Instalace a konfigurace OS.pdf",
+     "body": [
+      "pagefile – Windows, swap – Linux",
+      "swappiness – jak ochotně Linux odkládá data na disk"
+     ]
+    }
+   ]
   },
   {
    "cislo": 5,
@@ -489,7 +830,192 @@
     "Výměna stránek (FIFO, LRU) a alokace bloků (First, Best, Worst Fit) (OSY 19)",
     "Tabulka stránek, MMU, TLB a metody ochrany paměti (OSY 20)"
    ],
-   "poznamka": "Část „chlazení počítačů a záložní zdroje“ není v žádné prezentaci."
+   "poznamka": "Část „chlazení počítačů a záložní zdroje“ není v žádné prezentaci.",
+   "vyuka": {
+    "poradi_vykladu": [
+     "Segmentace a fragmentace",
+     "Stránkování",
+     "Typy adresace a adresování operandů",
+     "Adresování ve Windows a Linuxu",
+     "Výměna stránek a alokace paměťových bloků",
+     "Tabulka stránek, MMU, TLB a ochrana paměti"
+    ],
+    "body": [
+     {
+      "id": "mo5-01",
+      "text": "Segmentace dělí paměť na logické segmenty.",
+      "vysvetleni": "Paměť se dělí na segmenty, například kód, data a zásobník; adresa se skládá ze segmentového registru a offsetu, který se přičítá k bázové adrese segmentu. Problémem je fragmentace: externí vzniká, když po uvolnění segmentu zůstane mezera, do které se nový segment nevejde, interní je nevyužité místo uvnitř segmentů. Dnes se segmentace používá jen omezeně, hlavně v bezpečnostních mechanismech (například GS segment v Linuxu).",
+      "prezentace": "OSY 18",
+      "zdroj": "OSY 18 - Segmentace, stránkování, adresace a adresování.pdf, str. 1"
+     },
+     {
+      "id": "mo5-02",
+      "text": "Stránkování dělí paměť na stránky, typicky 4 KB.",
+      "vysvetleni": "Virtuální i fyzická paměť jsou rozděleny na stránky (typicky 4 KB) a jejich mapování je zapsané v tabulkách stránek. Stránkování odstraňuje externí fragmentaci, umožňuje dynamické přidělování paměti a ochranu procesů. Nevýhodou je, že tabulky stránek zabírají paměť a překlad adres má režii. Stránkovou adresaci používají všechny moderní operační systémy.",
+      "prezentace": "OSY 18",
+      "zdroj": "OSY 18 - Segmentace, stránkování, adresace a adresování.pdf, str. 3"
+     },
+     {
+      "id": "mo5-03",
+      "text": "Adresace: lineární, segmentová a stránková.",
+      "vysvetleni": "Lineární adresace dává každé buňce jedinečnou fyzickou adresu – je nejjednodušší a nejrychlejší, ale neumožňuje ochranu paměti mezi procesy (MS-DOS, jednoduché embedded systémy). Segmentová adresace přidává ochranu a izolaci, ale složitější výpočty a fragmentaci (Windows 3.1, MS-DOS). Stránková adresace s tabulkou stránek je základem moderních OS – Windows, Linuxu i macOS.",
+      "prezentace": "OSY 18",
+      "zdroj": "OSY 18 - Segmentace, stránkování, adresace a adresování.pdf, str. 2–4"
+     },
+     {
+      "id": "mo5-04",
+      "text": "Adresování operandů: přímé, nepřímé, relativní a bázové.",
+      "vysvetleni": "Přímé adresování má adresu operandu přímo v instrukci (LOAD A, 1000) a stačí jeden přístup do paměti. Nepřímé obsahuje adresu buňky se skutečnou adresou, potřebuje dva přístupy a umožňuje ukazatele. Relativní určuje adresu vůči programovému čítači (skok JUMP 20 z adresy 5000 vede na 5020). Bázové sčítá bázi a offset – LOAD A, [BX + 10] s BX = 3000 čte z adresy 3010.",
+      "prezentace": "OSY 18",
+      "zdroj": "OSY 18 - Segmentace, stránkování, adresace a adresování.pdf, str. 8–10"
+     },
+     {
+      "id": "mo5-05",
+      "text": "Windows a Linux používají bázové a relativní adresování a stránkování.",
+      "vysvetleni": "Bázové adresování slouží ke správě paměti procesů a jejich izolaci (proces s bází 0x100000 a adresou 0x1000 přistoupí na 0x101000). Relativní adresování se používá pro dynamické knihovny (DLL ve Windows, SO v Linuxu), skoky a volání funkcí. Stránkování zajišťuje virtuální paměť a ochranu procesů, segmentace se používá jen omezeně kvůli bezpečnosti.",
+      "prezentace": "OSY 18",
+      "zdroj": "OSY 18 - Segmentace, stránkování, adresace a adresování.pdf, str. 11–12"
+     },
+     {
+      "id": "mo5-06",
+      "text": "Výměna stránek: algoritmy FIFO a LRU.",
+      "vysvetleni": "Když je fyzická paměť plná a proces potřebuje stránku, která v ní není (page fault), musí se nějaká stránka přesunout na disk. Tabulky stránek evidují, které stránky jsou v RAM a které na disku. FIFO vymění stránku, která byla načtena jako první, LRU stránku, která nebyla použita nejdelší dobu. Časté výměny zatěžují disk a snižují výkon.",
+      "prezentace": "OSY 19",
+      "zdroj": "OSY 19 - Výměna stránek a správa paměťových bloků.pdf, str. 1–10"
+     },
+     {
+      "id": "mo5-07",
+      "text": "Alokace paměťových bloků: First Fit, Best Fit a Worst Fit.",
+      "vysvetleni": "Rozdělení paměti do bloků usnadňuje alokaci, ale může způsobit fragmentaci. First Fit přidělí první dostatečně velký blok (jednoduché a rychlé), Best Fit nejmenší dostatečně velký blok (méně fragmentace, pomalejší výběr), Worst Fit největší dostupný blok. Pro volné bloky 180, 150 a 200 KB a proces 120 KB zvolí First Fit blok 180 KB, Best Fit 150 KB a Worst Fit 200 KB.",
+      "prezentace": "OSY 19",
+      "zdroj": "OSY 19 - Výměna stránek a správa paměťových bloků.pdf, str. 3–6"
+     },
+     {
+      "id": "mo5-08",
+      "text": "Tabulka stránek, MMU a TLB.",
+      "vysvetleni": "Tabulku stránek vytváří jádro OS a je uložená v RAM. Překlad virtuální adresy na fyzickou provádí jednotka MMU v procesoru a naposledy použité překlady drží v TLB; při TLB miss se překlad vyhledá v tabulce stránek a zapíše do TLB. Na x86-64 se z adresy reálně používá 48 bitů: čtyři indexy po 9 bitech a 12 bitů offsetu, takže stránka má 4 KiB a každá úroveň tabulky 512 záznamů.",
+      "prezentace": "OSY 20",
+      "zdroj": "OSY 20 - Tabulka stránek a ochrana paměti.pdf, str. 1–3"
+     },
+     {
+      "id": "mo5-09",
+      "text": "Ochrana paměti: mezní registry, stránkování a zámky s klíči.",
+      "vysvetleni": "U mezních registrů dostane program bázovou adresu a limit, který nesmí překročit; porušení vyvolá vnitřní přerušení, které obslouží OS. Při stránkování obsahuje položka tabulky stránek překlad adresy, příznak existence stránky, přístupová práva a příznak cachování. U zámků a klíčů jsou bloky paměti označené číslem programu a procesor povolí operaci, jen když se zámek shoduje s klíčem; nastavení klíče je privilegovaná instrukce.",
+      "prezentace": "OSY 20",
+      "zdroj": "OSY 20 - Tabulka stránek a ochrana paměti.pdf, str. 4"
+     }
+    ],
+    "klicove_pojmy": [
+     {
+      "pojem": "Segmentace",
+      "definice": "Dělení paměti do logických celků, jako jsou kód, data a zásobník.",
+      "prezentace": "OSY 15",
+      "zdroj": "OSY 15 - Správa paměti.pdf, str. 1"
+     },
+     {
+      "pojem": "Stránkování",
+      "definice": "Dělení paměti na malé bloky stejné velikosti, typicky 4 KB.",
+      "prezentace": "OSY 15",
+      "zdroj": "OSY 15 - Správa paměti.pdf, str. 1"
+     },
+     {
+      "pojem": "Externí fragmentace",
+      "definice": "Roztříštěné volné místo, do kterého se nový segment nevejde.",
+      "prezentace": "OSY 18",
+      "zdroj": "OSY 18 - Segmentace, stránkování, adresace a adresování.pdf, str. 1"
+     },
+     {
+      "pojem": "Interní fragmentace",
+      "definice": "Nevyužité místo uvnitř přidělených segmentů nebo bloků.",
+      "prezentace": "OSY 18",
+      "zdroj": "OSY 18 - Segmentace, stránkování, adresace a adresování.pdf, str. 1"
+     },
+     {
+      "pojem": "Page fault",
+      "definice": "Proces potřebuje stránku, která není ve fyzické paměti.",
+      "prezentace": "OSY 19",
+      "zdroj": "OSY 19 - Výměna stránek a správa paměťových bloků.pdf, str. 1"
+     },
+     {
+      "pojem": "LRU",
+      "definice": "Algoritmus výměny, který odloží nejdéle nepoužitou stránku.",
+      "prezentace": "OSY 19",
+      "zdroj": "OSY 19 - Výměna stránek a správa paměťových bloků.pdf, str. 1"
+     },
+     {
+      "pojem": "FIFO",
+      "definice": "Algoritmus výměny, který odloží stránku načtenou jako první.",
+      "prezentace": "OSY 19",
+      "zdroj": "OSY 19 - Výměna stránek a správa paměťových bloků.pdf, str. 7"
+     },
+     {
+      "pojem": "MMU",
+      "definice": "Jednotka v procesoru, která překládá virtuální adresy na fyzické.",
+      "prezentace": "OSY 20",
+      "zdroj": "OSY 20 - Tabulka stránek a ochrana paměti.pdf, str. 1"
+     },
+     {
+      "pojem": "TLB",
+      "definice": "Mezipaměť naposledy použitých překladů virtuálních adres na fyzické.",
+      "prezentace": "OSY 20",
+      "zdroj": "OSY 20 - Tabulka stránek a ochrana paměti.pdf, str. 1"
+     },
+     {
+      "pojem": "Best Fit",
+      "definice": "Alokace do nejmenšího volného bloku, do kterého se proces vejde.",
+      "prezentace": "OSY 19",
+      "zdroj": "OSY 19 - Výměna stránek a správa paměťových bloků.pdf, str. 5"
+     }
+    ],
+    "vyklad": "Segmentace, stránkování a adresování určují, jak operační systém rozděluje paměť a jak procesor najde data. Segmentace dělí paměť na logické segmenty (kód, data, zásobník) a adresa se skládá ze segmentu a offsetu; jejím problémem je externí a interní fragmentace, proto se dnes používá jen omezeně. Stránkování dělí paměť na stránky o velikosti typicky 4 KB, mapování ukládá do tabulek stránek a odstraňuje externí fragmentaci – používají ho všechny moderní OS. Adresace může být lineární (MS-DOS, bez ochrany), segmentová nebo stránková. U operandů rozlišujeme přímé, nepřímé, relativní a bázové adresování; Windows i Linux používají hlavně bázové a relativní adresování a stránkování. Když fyzická paměť nestačí a nastane page fault, OS vymění stránky – algoritmus FIFO odloží nejdříve načtenou stránku, LRU nejdéle nepoužitou. Paměťové bloky se přidělují metodami First Fit, Best Fit a Worst Fit. Tabulku stránek vytváří jádro, překlad adres provádí MMU v procesoru a urychluje ho TLB. Paměť chrání mezní registry, příznaky a práva v tabulce stránek nebo mechanismus zámků a klíčů.",
+    "poznamka": "Část „chlazení počítačů a záložní zdroje“ v prezentacích chybí, výuka ji nepokrývá. Výuka je sestavená z vysvětlení u otázek k této maturitní otázce a z jejich odkazů na prezentace."
+   },
+   "prehled": [
+    {
+     "prezentace": "OSY 18",
+     "soubor": "OSY 18 - Segmentace, stránkování, adresace a adresování.pdf",
+     "body": [
+      "segmentace – logické segmenty (kód, data, zásobník), adresa = segment + offset",
+      "externí fragmentace – mezera, do které se segment nevejde",
+      "interní fragmentace – nevyužité místo uvnitř segmentu",
+      "stránkování – stránky 4 KB, tabulky stránek, bez externí fragmentace",
+      "lineární adresace – nejjednodušší, bez ochrany (MS-DOS)",
+      "segmentová adresace – ochrana, ale fragmentace (Windows 3.1)",
+      "stránková adresace – všechny moderní OS",
+      "přímé adresování – adresa v instrukci, 1 přístup",
+      "nepřímé adresování – adresa adresy, 2 přístupy, ukazatele",
+      "relativní adresování – vůči PC (JUMP 20 z 5000 → 5020)",
+      "bázové adresování – báze + offset ([BX + 10], BX = 3000 → 3010)",
+      "Windows a Linux – bázové, relativní (DLL, SO), stránkování; segmentace jen pro bezpečnost"
+     ]
+    },
+    {
+     "prezentace": "OSY 19",
+     "soubor": "OSY 19 - Výměna stránek a správa paměťových bloků.pdf",
+     "body": [
+      "page fault – potřebná stránka není v RAM",
+      "FIFO – vymění nejdříve načtenou stránku",
+      "LRU – vymění nejdéle nepoužitou stránku",
+      "First Fit – první dost velký blok",
+      "Best Fit – nejmenší dost velký blok",
+      "Worst Fit – největší blok",
+      "příklad – bloky 180, 150, 200 KB, proces 120 KB: First 180, Best 150, Worst 200"
+     ]
+    },
+    {
+     "prezentace": "OSY 20",
+     "soubor": "OSY 20 - Tabulka stránek a ochrana paměti.pdf",
+     "body": [
+      "tabulka stránek – vytváří jádro, uložená v RAM",
+      "MMU – překlad virtuálních adres na fyzické",
+      "TLB – cache posledních překladů, při miss page walk",
+      "x86-64 – 48 bitů: 4 × 9 bitů indexů + 12 bitů offset (stránka 4 KiB)",
+      "mezní registry – báze + limit, porušení → přerušení",
+      "položka tabulky stránek – překlad, příznak existence, práva, cachování",
+      "zámky a klíče – operace jen když zámek = klíč"
+     ]
+    }
+   ]
   },
   {
    "cislo": 6,

@@ -39,6 +39,14 @@ Společné:
 - Otázka zmizí z „Ke zopakování“ po 2 správných odpovědích v řadě (v obou sekcích).
 - Statistiky se nulují v Přehledu každé sekce zvlášť.
 
+## Sekce OSY – výuka a shrnutí
+- **Výuka** (krokovaný výklad, kvíz na konci) je u maturitních otázek, které mají v `questions.json` pole `vyuka`:
+  nyní 1, 2, 3, 4, 5, 17 a 18. Výuka pro 4 a 5 je sestavená z vysvětlení u otázek k nim a jejich odkazů na prezentace;
+  hardwarové části (napájení, chlazení, záložní zdroje) v prezentacích chybí. Vybrané otázky bez výuky se ve Výuce
+  ukážou v kartě „Bez výuky“.
+- **Shrnutí** – stručné body „heslo – text“ podle prezentací (pole `prehled`: `prezentace`, `soubor`, `body`),
+  zatím pro otázky 1–5.
+
 ## Sekce Čeština
 Otázky se negenerují ručně: `app.js` je vytvoří z `data/literatura.json` ve stejném formátu jako otázky OSY,
 takže výběr odpovědi, pravda/nepravda, kartičky, otevřená odpověď, seřazení, test na čas a opakování

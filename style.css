@@ -417,3 +417,7 @@ tr.uncovered td { color: var(--muted); }
 .work-smer { color: var(--accent-2); }
 .era-authors { margin: 0; padding-left: 1.2em; }
 .era-authors li { margin-bottom: 4px; }
+
+/* OSY: záložka Shrnutí */
+.summary-points { margin: 6px 0 14px; padding-left: 1.2em; }
+.summary-points li { margin-bottom: 4px; line-height: 1.5; }

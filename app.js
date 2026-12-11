@@ -67,6 +67,7 @@ let moGroup = 'mine';     // NOVÉ: aktivní záložka na úvodní obrazovce
 let learn = null;         // NOVÉ: probíhající výuka
 let learnMarks = storageGet(LEARN_KEY) || {};   // NOVÉ: id bodu -> 'rozumim' | 'zopakovat'
 let prevSelection = null; // NOVÉ: výběr před „Přejít na procvičení“, aby šel obnovit
+let osyShrnutiFilter = 0;  // číslo maturitní otázky v záložce Shrnutí (0 = všechny)
 
 // Stav sekce Čeština
 let section = storageGet(SECTION_KEY) === 'cj' ? 'cj' : 'osy';
@@ -362,7 +363,7 @@ function setSection(sec) {
 
 function showView(name) {
   stopSpeaking();
-  for (const v of ['home', 'quiz', 'result', 'speech', 'learn', 'overview', 'cj-home', 'cj-learn', 'cj-play', 'cj-overview', 'cj-dila', 'exam']) {  // ZMĚNA: + learn, + čeština
+  for (const v of ['home', 'quiz', 'result', 'speech', 'learn', 'overview', 'cj-home', 'cj-learn', 'cj-play', 'cj-overview', 'cj-dila', 'exam', 'osy-shrnuti']) {  // ZMĚNA: + learn, + čeština
     $('#view-' + v).hidden = v !== name;
   }
   document.querySelectorAll('.tab').forEach((t) => {
@@ -376,6 +377,7 @@ function showView(name) {
   if (name === 'cj-learn') { cjLearn = null; renderCjLearnList(); }
   if (name === 'cj-overview') renderCjOverview();
   if (name === 'cj-dila') renderCjDila();
+  if (name === 'osy-shrnuti') renderOsyShrnuti();
   window.scrollTo(0, 0);
 }
 
@@ -518,7 +520,9 @@ function renderHome() {
     notice.textContent = 'Zatím není vybraná žádná maturitní otázka. Zaškrtni ty, které chceš procvičovat.';
   } else if (moGroup === 'more') {
     notice.className = 'notice';
-    notice.textContent = 'Zaškrtnuté otázky z této záložky se přidají k procvičování spolu s „Mými otázkami“.';
+    const withVyuka = groupMo('more').filter((m) => m.vyuka).map((m) => m.cislo);
+    notice.textContent = 'Zaškrtnuté otázky z této záložky se přidají k procvičování spolu s „Mými otázkami“. '
+      + (withVyuka.length ? `Krokovaná výuka je zatím jen pro otázky ${withVyuka.join(', ')}.` : 'Krokovaná výuka pro ně zatím není.');
   } else {
     notice.className = 'notice';
     notice.textContent = 'Pro tyto otázky je k dispozici i sekce Výuka.';
@@ -1063,8 +1067,14 @@ function selectionOnly(n) {
 // Výuka vychází jen z pole vyuka v questions.json (body, výklad a pojmy z prezentací); nad_ramec se nepoužívá.
 
 // Výuka je jen pro „Moje otázky“, které jsou vybrané a mají výukový obsah.
+// Výuka je pro každou vybranou otázku, která má v datech výukový obsah (nejen pro „Moje otázky“).
 function learnAvailable() {
-  return MY_MO.filter((n) => selection.has(n) && MO_BY_NUM.get(n) && MO_BY_NUM.get(n).vyuka);
+  return MO.filter((m) => selection.has(m.cislo) && m.vyuka).map((m) => m.cislo);
+}
+
+// Vybrané otázky bez výukového obsahu – v seznamu výuky se ukážou zvlášť, aby potichu nezmizely.
+function learnMissing() {
+  return MO.filter((m) => selection.has(m.cislo) && isSelectable(m.cislo) && !m.vyuka).map((m) => m.cislo);
 }
 
 function srcLabel(x) {
@@ -1086,19 +1096,35 @@ function repeatBodies(m) {
 
 function renderLearnList() {
   const avail = learnAvailable();
+  const missing = learnMissing();
+  const withVyuka = MO.filter((m) => m.vyuka).map((m) => m.cislo).join(', ');
   const view = $('#view-learn');
+  const missingCard = missing.length ? el('div', { class: 'card' },
+    el('h2', { text: 'Bez výuky' }),
+    el('p', { class: 'hint', text: `Tyto vybrané otázky zatím nemají krokovaný výklad (výuka je připravená pro otázky ${withVyuka}). Můžeš je procvičovat v záložce Procvičování.` }),
+    el('ul', { class: 'learn-list' }, ...missing.map((n) => {
+      const m = MO_BY_NUM.get(n);
+      return el('li', { class: 'learn-item' },
+        el('div', { class: 'learn-name' },
+          el('strong', { text: `${m.cislo}. ` }), m.nazev,
+          el('span', { class: 'learn-meta', text: `${plural(questionsForMo(n).length, 'otázka', 'otázky', 'otázek')} k procvičení · výuka zatím není` })
+        ),
+        el('button', { type: 'button', class: 'btn', 'aria-label': `Procvičit otázku ${m.cislo}`, onclick: () => goPractice(n) }, 'Procvičit')
+      );
+    }))
+  ) : null;
   if (!avail.length) {
     view.replaceChildren(el('div', { class: 'card' },
       el('h2', { text: 'Výuka' }),
-      el('p', { text: 'Výuka je připravená jen pro maturitní otázky 1, 2, 3, 17 a 18 a zobrazí se, když je máš zaškrtnuté v záložce „Moje otázky“.' }),
+      el('p', { text: `Výuka je připravená pro maturitní otázky ${withVyuka}. Zobrazí se, když je máš vybrané na úvodní obrazovce.` }),
       el('button', { type: 'button', class: 'btn btn-primary', onclick: () => { moGroup = 'mine'; showView('home'); } }, 'Vybrat otázky')
-    ));
+    ), missingCard || '');
     return;
   }
   view.replaceChildren(
     el('div', { class: 'card' },
       el('h2', { text: 'Výuka' }),
-      el('p', { class: 'hint', text: 'Krokovaný výklad k vybraným otázkám ze záložky „Moje otázky“. Vše vychází z prezentací – u každého bodu je zdroj.' }),
+      el('p', { class: 'hint', text: 'Krokovaný výklad k vybraným otázkám. Vše vychází z prezentací – u každého bodu je zdroj.' }),
       el('ul', { class: 'learn-list' }, ...avail.map((n) => {
         const m = MO_BY_NUM.get(n);
         const total = m.vyuka.body.length;
@@ -1117,7 +1143,8 @@ function renderLearnList() {
       el('h2', { text: 'Losování k projevu' }),
       el('p', { class: 'hint', text: 'Vylosuje jednu z otázek výše, ukáže osnovu a výklad a spustí odpočet 7 minut.' }),
       el('button', { type: 'button', class: 'btn btn-primary', onclick: () => startSpeech({ pool: avail, prep: true }) }, 'Vylosovat a připravit')
-    )
+    ),
+    missingCard || ''
   );
 }
 
@@ -2420,6 +2447,49 @@ function renderCjLearnStep() {
     )
   ));
   autoRead(readKey, st.read);
+  reapplyReading();
+}
+
+/* ---------- OSY: záložka Shrnutí ---------- */
+// Bodový přehled látky (pole prehled u maturitní otázky) rozdělený podle prezentací.
+// Každý bod je „heslo – text“; heslo se zvýrazní.
+
+function renderOsyShrnuti() {
+  const all = MO.filter((m) => Array.isArray(m.prehled) && m.prehled.length);
+  if (osyShrnutiFilter && !all.some((m) => m.cislo === osyShrnutiFilter)) osyShrnutiFilter = 0;
+  const shown = osyShrnutiFilter ? all.filter((m) => m.cislo === osyShrnutiFilter) : all;
+  const point = (text) => {
+    const i = text.indexOf(' – ');
+    return i > 0 ? el('li', null, el('strong', { text: text.slice(0, i) }), text.slice(i)) : el('li', { text });
+  };
+  const cards = shown.map((m) => {
+    const readKey = `shrnuti-${m.cislo}`;
+    const readText = joinSentences(m.prehled.flatMap((s) => s.body));
+    return el('article', { class: 'card', 'data-read': readKey },
+      el('div', { class: 'head-row' },
+        el('h2', null, el('span', { class: 'work-num', text: `${m.cislo}.` }), ' ', m.nazev),
+        readButton(() => readText, readKey)),
+      ...m.prehled.flatMap((s) => [
+        el('h3', null, el('span', { class: 'badge source', text: s.prezentace }), ' ', s.soubor.replace(/^OSY \d+ - /, '').replace(/\.pdf$/, '')),
+        el('ul', { class: 'summary-points' }, ...s.body.map(point))
+      ]),
+      m.pokryti !== 'ano' && m.poznamka ? el('p', { class: 'note hint', text: m.poznamka }) : null
+    );
+  });
+
+  $('#view-osy-shrnuti').replaceChildren(
+    el('div', { class: 'card' },
+      el('h2', { text: 'Shrnutí' }),
+      el('p', { class: 'hint', text: `Stručné body k maturitním otázkám podle prezentací. Zatím jsou připravené pro otázky ${all.map((m) => m.cislo).join(', ')}.` }),
+      ttsControls(),
+      el('div', { class: 'filter-row', role: 'group', 'aria-label': 'Vybrat maturitní otázku' },
+        ...[[0, 'Vše'], ...all.map((m) => [m.cislo, `${m.cislo}.`])].map(([n, label]) =>
+          el('button', { type: 'button', class: 'chip', 'aria-pressed': String(osyShrnutiFilter === n),
+            'aria-label': n ? `Maturitní otázka ${n}` : 'Všechny otázky',
+            onclick: () => { osyShrnutiFilter = n; stopSpeaking(); renderOsyShrnuti(); } }, label)))
+    ),
+    ...cards
+  );
   reapplyReading();
 }
 
